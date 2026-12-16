@@ -3,7 +3,7 @@ title: BootSplash for OpenWRT
 description: A lightweight OpenWrt boot splash with a countdown bar that says, “Hey... I’m working here!”
 date: 2026-12-10 9:00:00 -0600
 categories: [Projects]
-tags: [Projects, Docker]
+tags: [Projects]
 image:
   path: /assets/img/projects/bootsplash.webp
   lqip: data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASoUAAsAPzmEuVOvKKWisAgB4CcJZACsACFTJ01hqAD9ENjo7nvq6t5mtKD/and9SRYf6kpGNjzyAAAA
