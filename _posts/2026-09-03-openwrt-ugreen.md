@@ -61,7 +61,7 @@ packages on your system.
 ### Option 1: LED via My Repository
 
 First, add my repository.  This step can be skipped if you've already done so.  Note that
-these APK packages are maintained only for ```x86_64``` architecture on OpenWRT 25.12.6:
+these APK packages are maintained only for ```x86_64``` architecture on OpenWRT 25.12.5 and above:
 ```
 echo "https://xptsp.github.io/openwrt-repo/apk/x86_64/packages.adb" >> repositories
 wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem

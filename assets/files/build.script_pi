@@ -1,0 +1,81 @@
+#!/bin/bash
+
+#==============================================================================================
+# Create our symbolic link:
+test -e image || ln -sf build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp image
+
+#==============================================================================================
+# Make sure the XPtsp repo is present:
+if ! grep -q xptsp.github.io repositories; then
+	echo "https://xptsp.github.io/openwrt-repo/apk/all/packages.adb" >> repositories
+	echo "https://xptsp.github.io/openwrt-repo/apk/aarch64_cortex-a72/packages.adb" >> repositories
+fi
+test -f keys/xptsp.pem || wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem
+
+#==============================================================================================
+# Update configuration if needed:
+grep -q CONFIG_TARGET_ROOTFS_EXT4FS=y .config && sed -i "s|CONFIG_TARGET_ROOTFS_EXT4FS=y|CONFIG_TARGET_ROOTFS_EXT4FS=n|g" .config
+grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=104 .config && sed -i "CONFIG_TARGET_ROOTFS_PARTSIZE=104|CONFIG_TARGET_ROOTFS_PARTSIZE=512|g" .config
+
+#==============================================================================================
+# Get current configuration from router:
+ssh root@homepi.lan sysupgrade -b /tmp/backup.tgz
+ssh root@homepi.lan cat /tmp/backup.tgz > /tmp/backup.tgz
+ssh root@homepi.lan rm /tmp/backup.tgz
+rm -rf files
+mkdir files
+cd files
+tar xf /tmp/backup.tgz
+chmod 0700 etc/dropbear
+cd ..
+cp -aR files_overwrite/* files/
+
+#==============================================================================================
+# Get list of installed packages for our OpenWrt Image:
+PKGS=($(ssh root@homepi.lan 'apk list -q --installed | cut -d" " -f 1'))
+[ "${#PKGS[@]}" -eq 0 ] && PKGS=(apk-mbedtls attendedsysupgrade-common base-files bcm27xx-gpu-fw bcm27xx-utils brcmfmac-firmware-usb \ 
+	brcmfmac-nvram-43455-sdio busybox ca-bundle cgi-io cypress-firmware-43455-sdio dnsmasq dropbear e2fsprogs firewall4 fstools fwtool \
+	getrandom hostapd-common iw jansson4 jshn jsonfilter kernel kmod-brcmfmac kmod-brcmutil kmod-cfg80211 kmod-crypto-crc32c kmod-crypto-hash \
+	kmod-crypto-sha256 kmod-fixed-phy kmod-fs-vfat kmod-hid kmod-hid-generic kmod-hwmon-core kmod-i2c-bcm2835 kmod-i2c-brcmstb kmod-i2c-core \
+	kmod-input-core kmod-input-evdev kmod-lib-crc-ccitt kmod-lib-crc32c kmod-libphy kmod-mdio-devres kmod-mii kmod-mmc kmod-nf-conntrack \
+	kmod-nf-conntrack6 kmod-nf-flow kmod-nf-log kmod-nf-log6 kmod-nf-nat kmod-nf-reject kmod-nf-reject6 kmod-nfnetlink kmod-nft-core kmod-nft-fib \
+	kmod-nft-nat kmod-nft-offload kmod-nls-base kmod-nls-cp437 kmod-nls-iso8859-1 kmod-nls-utf8 kmod-of-mdio kmod-phy-microchip kmod-phy-realtek \
+	kmod-ppp kmod-pppoe kmod-pppox kmod-r8169 kmod-slhc kmod-sound-arm-bcm2835 kmod-sound-core kmod-spi-bcm2835 kmod-spi-bcm2835-aux kmod-usb-common \
+	kmod-usb-core kmod-usb-hid kmod-usb-net kmod-usb-net-lan78xx kmod-usb-net-rtl8152 libblkid1 libblobmsg-json20260213 libc libcomerr0 libe2p2 \
+	libext2fs2 libf2fs6 libfdt libgcc1 libiwinfo-data libiwinfo20230701 libjson-c5 libjson-script20260213 liblucihttp-ucode liblucihttp0 \ 
+	libmbedtls21 libmnl0 libncurses6 libnftnl11 libnl-tiny1 libpthread librt libsmartcols1 libss2 libubox20260213 libubus20251202 libuci20250120 \
+	libuclient20201210 libucode20230711 libudebug libustream-mbedtls20201210 libuuid1 logd luci luci-app-attendedsysupgrade luci-app-firewall \
+	luci-app-package-manager luci-base luci-lib-uqr luci-light luci-mod-admin-full luci-mod-network luci-mod-status luci-mod-system luci-proto-ipv6 \
+	luci-proto-ppp luci-ssl luci-theme-bootstrap mkf2fs mtd nano-plus netifd nftables-json odhcp6c odhcpd-ipv6only openwrt-keyring owut partx-utils \
+	ppp ppp-mod-pppoe procd procd-seccomp procd-ujail px5g-mbedtls r8152-firmware r8169-firmware rpcd rpcd-mod-file rpcd-mod-iwinfo rpcd-mod-luci \
+	rpcd-mod-rpcsys rpcd-mod-rrdns rpcd-mod-ucode terminfo ubox ubus ubusd uci uclient-fetch ucode ucode-mod-digest ucode-mod-fs ucode-mod-html \
+	ucode-mod-log ucode-mod-math ucode-mod-nl80211 ucode-mod-rtnl ucode-mod-ubus ucode-mod-uci ucode-mod-uclient ucode-mod-uloop uhttpd \
+	uhttpd-mod-ubus urandom-seed usign wifi-scripts wireless-regdb wpad-basic-mbedtls zlib luci-app-dockerman apk-mbedtls base-files bcm27xx-gpu-fw \
+	bcm27xx-utils brcmfmac-nvram-43455-sdio ca-bundle cypress-firmware-43455-sdio dnsmasq dropbear e2fsprogs firewall4 fstools kernel kmod-brcmfmac \
+	kmod-fs-vfat kmod-i2c-bcm2835 kmod-i2c-brcmstb kmod-nft-offload kmod-nls-cp437 kmod-nls-iso8859-1 kmod-r8169 kmod-sound-arm-bcm2835 kmod-sound-core \
+	kmod-spi-bcm2835 kmod-spi-bcm2835-aux kmod-usb-hid kmod-usb-net-lan78xx kmod-usb-net-rtl8152 libc libgcc libustream-mbedtls logd mkf2fs mtd \
+	netifd nftables odhcp6c odhcpd-ipv6only partx-utils ppp ppp-mod-pppoe procd-ujail uci uclient-fetch urandom-seed wpad-basic-mbedtls)
+PKGS="${PKGS[@]}"
+
+#==============================================================================================
+# Make sure known conflicting packages are not installed in the image:
+for EXCLUDE in dnsmasq uhttpd; do
+	[[ "${PKGS}" =~ \ ${EXCLUDE}\  ]] || PKGS="${PKGS} -${EXCLUDE}"
+done
+
+#==============================================================================================
+# Build the OpenWrt Image:
+mkdir -p build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp
+touch build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp/tmp/.hidden
+make -B image PROFILE="rpi-4" PACKAGES="${PKGS} luci-app-dockerman" FILES="files" || exit 1
+
+#==============================================================================================
+# Move built OpenWrt images to "/image":
+rm -rf image
+mv build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp image
+
+#==============================================================================================
+# Commit built OpenWrt image:
+git add .
+git commit -m "Image Build: $(date +"%Y-%m-%d %H:%M")"
+git push -u origin master
