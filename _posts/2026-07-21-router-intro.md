@@ -101,7 +101,7 @@ sed "s|<form method=\"post\" class=\"fs-login\">|<form method=\"post\" class=\"f
 
 # Let's also replace the OpenWRT with our custom icon:
 SVG="$(cat /www/luci-static/footstrap/logo.svg)"
-sed -i "s|<svg.*</svg>|${SVG}|1" /usr/share/ucode/luci/template/themes/footstrap/header.ut
+sed -i "s|<svg aria-hidden=\"true\".*</svg>|${SVG}|1" /usr/share/ucode/luci/template/themes/footstrap/header.ut
 
 exit 0
 EOF
