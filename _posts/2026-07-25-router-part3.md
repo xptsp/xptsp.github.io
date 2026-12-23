@@ -231,6 +231,8 @@ ls /mnt/pxeboot | grep -v disks | while read FILE; do echo /mnt/pxeboot/$FILE; d
 Okay, we're done with file sharing programs...  Let's turn our attention to the program
 serving LUCI, rather, replacing UHTTPD with NGINX...
 
+What else can we do?  Let's find out in [Part 4!]({% post_url 2026-07-27-router-part4 %})
+
 ### Additional Information
 
 - [OpenWrt Wiki: Using storage devices](https://openwrt.org/docs/guide-user/storage/usb-drives)

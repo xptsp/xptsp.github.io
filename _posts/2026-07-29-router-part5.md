@@ -202,7 +202,7 @@ don't think it'll be hard to do, but I haven't worked on that aspect yet....
 
 We have set up our Guest Wifi access points, plus a nifty looking captive portal!
 
-Pretty sure we can still add things to our router!  [Onwards to Part 6!](http://localhost:4000/posts/router-part6/)
+Pretty sure we can still add things to our router!  [Onwards to Part 6!]({% post_url 2026-07-30-router-part6 %})
 
 ### Additional Information
 

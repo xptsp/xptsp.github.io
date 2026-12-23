@@ -151,7 +151,7 @@ uci add_list nginx.https_default.listen='[::]:443 ssl default_server'
 uci set nginx.https_default.server_name='_lan'
 uci add_list nginx.https_default.include='restrict_locally'
 uci add_list nginx.https_default.include='conf.d/*.locations'
-uci set nginx.https_default.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.cer'
+uci set nginx.https_default.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/fullchain.cer'
 uci set nginx.https_default.ssl_certificate_key='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.key'
 uci set nginx.https_default.ssl_session_cache='shared:SSL:32k'
 uci set nginx.https_default.ssl_session_timeout='64m'
@@ -167,7 +167,7 @@ uci add_list nginx.https_router.listen='[::]:443 ssl'
 uci set nginx.https_router.server_name='router.'${DOMAIN}
 uci add_list nginx.https_router.include='restrict_locally'
 uci add_list nginx.https_router.include='conf.d/*.locations'
-uci set nginx.https_router.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.cer'
+uci set nginx.https_router.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/fullchain.cer'
 uci set nginx.https_router.ssl_certificate_key='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.key'
 uci set nginx.https_router.ssl_session_cache='shared:SSL:32k'
 uci set nginx.https_router.ssl_session_timeout='64m'
@@ -183,7 +183,7 @@ uci add_list nginx.https_adguardhome.listen='[::]:443 ssl'
 uci add_list nginx.https_adguardhome.include='restrict_locally'
 uci add_list nginx.https_adguardhome.include='conf.d/error_403.locations'
 uci set nginx.https_adguardhome.server_name='adguardhome.'${DOMAIN}
-uci set nginx.https_adguardhome.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.cer'
+uci set nginx.https_adguardhome.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/fullchain.cer'
 uci set nginx.https_adguardhome.ssl_certificate_key='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.key'
 uci set nginx.https_adguardhome.ssl_session_cache='shared:SSL:32k'
 uci set nginx.https_adguardhome.ssl_session_timeout='64m'
@@ -273,7 +273,7 @@ uci add_list nginx.https_webdav.listen='[::]:443 ssl'
 uci add_list nginx.https_webdav.include='restrict_locally'
 uci add_list nginx.https_webdav.include='conf.d/error_403.locations'
 uci set nginx.https_webdav.server_name='webdav.'${DOMAIN}
-uci set nginx.https_webdav.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.cer'
+uci set nginx.https_webdav.ssl_certificate='/etc/acme/'${DOMAIN}'_ecc/fullchain.cer'
 uci set nginx.https_webdav.ssl_certificate_key='/etc/acme/'${DOMAIN}'_ecc/'${DOMAIN}'.key'
 uci set nginx.https_webdav.ssl_session_cache='shared:SSL:32k'
 uci set nginx.https_webdav.ssl_session_timeout='64m'
@@ -330,7 +330,7 @@ domain, and a web server that encrypts everything.  Also AGH has been configured
 the same SSL certificate that NGINX does, and now has DNS-over-TLS (DoT) and DNS-over-HTTPS
 (DoH) support.
 
-We've still got a few things to add to our router...  [Onwards to Part 5!](http://localhost:4000/posts/router-part5/)
+We've still got a few things to add to our router...  [Onwards to Part 5!]({% post_url 2026-07-29-router-part5 %})
 
 ### Additional Information
 

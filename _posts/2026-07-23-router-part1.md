@@ -229,4 +229,4 @@ better than factory-equivant router firmware!  After all, we installed OpenWRT!!
 
 Once the router has rebooted, the new IP address is **192.168.20.1**...
 
-We have more stuff we can install!  [Onwards!](https://xptsp.github.io/posts/router-part2/)
+We have more stuff we can install!  [Onwards!]({% post_url 2026-07-24-router-part2 %})

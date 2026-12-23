@@ -91,6 +91,8 @@ apk add zram-swap
 
 We've managed to increase the functionality of our router. Is there anything else we can do?
 
+What else can we do?  Let's find out in [Part 7!]({% post_url 2026-08-05-router-part7 %})
+
 ### Additional Information
 
 - [Network Bound Disk Encryption with clevis and tang on OpenWRT](https://zaage.it/tutorials/network-bound-disk-encryption-with-clevis-and-tang-on-openwrt/)

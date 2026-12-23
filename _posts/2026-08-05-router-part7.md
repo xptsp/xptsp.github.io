@@ -207,7 +207,7 @@ uci commit
 Yay!  We've got a trusted wireguard server for Android phones, plus an untrusted wireguard server
 for devices that I want to keep tabs on if they ever disappear, then get connected to the internet....
 
-What else can we do?
+What else can we do?  Let's find out in [Part 8!]({% post_url 2026-08-10-router-part8 %})
 
 ### Additional Information
 

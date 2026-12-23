@@ -81,7 +81,7 @@ Let's add the stream block to ```/etc/nginx/uci.conf.template``` to handle the m
 then restart NGINX to make the magic work:
 ```shell
 mkdir -p /etc/nginx/stream.d
-cat << EOF >> /etc/nginx/uci.conf.template
+cat << 'EOF' >> /etc/nginx/uci.conf.template
 stream {
 	ssl_preread on;
 	map_hash_bucket_size 128;
@@ -96,11 +96,11 @@ stream {
 		server 127.0.0.1:8443; # <= Change to block handling OpenVPN
 	}
 
-	map \$ssl_preread_protocol \$upstream_backend {
+	map $ssl_preread_protocol $upstream_backend {
 		""        ssh;
-		default   \$host;
+		default   $host;
 	}
-	map \$ssl_preread_server_name \$host {
+	map $ssl_preread_server_name $host {
 		""        sni_blank;
 		default   sni_default;
 	}
@@ -108,7 +108,7 @@ stream {
 	server {
 		listen 443;
 		proxy_protocol on;
-		proxy_pass \$upstream_backend;
+		proxy_pass $upstream_backend;
 	}
 	server {  # Block handling hand-off to SSH
 		listen 127.0.0.1:8022 proxy_protocol;
@@ -208,6 +208,8 @@ name, after all....
 
 SSH from the internet is protected by cryptographic public-private key pairs and does not
 accept passwords, while leaving the in-network SSH able to log in using passwords.
+
+What else can we do?  Let's find out in [Part 8!]({% post_url 2026-08-29-router-part9 %})
 
 ### Additional Information
 

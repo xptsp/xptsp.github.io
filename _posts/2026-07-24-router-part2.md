@@ -228,6 +228,8 @@ Now that we are done instaling some additional services on our router, let's ins
 USB support, as well as file sharing programs and a PXE Boot server.
 [Onwards to Part 3!](https://xptsp.github.io/posts/router-part3/)
 
+What else can we do?  Let's find out in ({% post_url 2026-07-25-router-part3 %})
+
 ### Additional Information
 
 - [OpenWrt Wiki: AdGuard Home](https://openwrt.org/docs/guide-user/services/dns/adguard-home)
