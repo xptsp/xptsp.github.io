@@ -3,7 +3,7 @@ title: Drive Space Indicator
 description: Drive Space Indicator helps you stay on top of available disk space 
 date: 2024-11-29 08:39:00 -0600
 categories: [DSI]
-tags: [DSI]
+tags: [DSI, Retired]
 image:
   path: /assets/img/DSI_Logo.png
   lqip: data:image/webp;base64,UklGRngBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSIEAAAANcFvbtmnt975t21X+yLUpt21b2d0tRMQEQDKr/xCVblcgmbVDrJE7IpCBJARrfQvLA6RNs0AQrEp5h43SOieSh1IajhorBc/SYOF8K43EBffuP2d6aX+c9R+5chbJ9OQ02siPM7is4FWeVkxFnbpLm5q6HSpz75+QbsFBeQrWJAEAVlA4INAAAADQBACdASoUABQAPpFAmkolo6IhqAgAsBIJQBlAAkTQsWexlHan+/+1+GFGRnF7QAD+599zI5DCov2LiF6TL24J0izRKHujG3HrlVu7fR13/g8rrM4hJZhr5jWyq4MDljRYYC/RqE9tiasKgddA/MmlxDWxhcZ9iEZEt4VbAlo8myXAlJ/9/+f923/LZAnkqifW6sBVLcKOvmT+6pIwVJcU8J/NSCHMqj3CyW9wEu6v3b0yaBenVGfh9hbHb8TPVQIEL2zr/fadbT//HgvgAAAA

@@ -3,7 +3,7 @@ title: Live Bootscreen Patcher
 description: Customize your Windows XP Boot Screen 
 date: 2024-12-03 08:39:00 -0600
 categories: [LBS]
-tags: [LBS]
+tags: [LBS, Retired]
 image:
   path: /assets/img/lbs/Logo_LBS.webp
   lqip: data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAgCdASoYAA4AP3Ggxli/q6ejsAgD8C4JQBWABaSAAP7qkByJsKEIetW27MmAAAA=

@@ -26,6 +26,9 @@
         {%- if tab.category -%}
           {%- assign category_slug = tab.category | slugify | url_encode -%}
           {%- capture tab_href -%}/categories/{{ category_slug }}/{%- endcapture -%}
+        {%- elsif tab.tag -%}
+          {%- assign tag_slug = tab.tag | slugify | url_encode -%}
+          {%- capture tab_href -%}/tags/{{ tag_slug }}/{%- endcapture -%}
         {%- endif -%}
         <li class="nav-item{% if tab_href == page.url %} active{% endif %}">
           <a href="{{ tab_href | relative_url }}" class="nav-link">
