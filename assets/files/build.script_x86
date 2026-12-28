@@ -10,7 +10,7 @@ if ! grep -q xptsp.github.io repositories; then
 	echo "https://xptsp.github.io/openwrt-repo/apk/all/packages.adb" >> repositories
 	echo "https://xptsp.github.io/openwrt-repo/apk/x86_64/packages.adb" >> repositories
 fi
-test -f /etc/apk/keys/xptsp.pem && wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem
+test -f keys/xptsp.pem || wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem
 
 #==============================================================================================
 # Update configuration if needed:
@@ -22,9 +22,9 @@ grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=104 .config && sed -i "CONFIG_TARGET_ROOTF
 
 #==============================================================================================
 # Get current configuration from router:
-ssh root@tester.lan sysupgrade -b /tmp/backup.tgz
-ssh root@tester.lan cat /tmp/backup.tgz > /tmp/backup.tgz
-ssh root@tester.lan rm /tmp/backup.tgz
+ssh root@homelab.lan sysupgrade -b /tmp/backup.tgz
+ssh root@homelab.lan cat /tmp/backup.tgz > /tmp/backup.tgz
+ssh root@homelab.lan rm /tmp/backup.tgz
 rm -rf files
 mkdir files
 cd files
@@ -32,7 +32,6 @@ tar xf /tmp/backup.tgz
 chmod 0700 etc/dropbear
 cd ..
 cp -aR files_overwrite/* files/
-sed -i "s|option hostname .*|option hostname \'HomeLab\'|g" files/etc/config/system
 
 #==============================================================================================
 # Remove previous build logs
@@ -40,7 +39,7 @@ rm log_*.txt 2> /dev/null
 
 #==============================================================================================
 # Get list of installed packages for our OpenWrt Image:
-PKGS=($(ssh root@tester.lan 'apk list -q --installed | cut -d" " -f 1'))
+PKGS=($(ssh root@homelab.lan 'apk list -q --installed | cut -d" " -f 1'))
 PKGS="${PKGS[@]}"
 
 #==============================================================================================
@@ -53,7 +52,7 @@ done
 # Build the OpenWrt Image:
 mkdir -p build_dir/target-x86_64_musl/linux-x86_64/tmp
 touch build_dir/target-x86_64_musl/linux-x86_64/tmp/.hidden
-make -B image PROFILE="generic" PACKAGES="${PKGS} luci-app-dockerman" FILES="files" || exit 1
+make -B image PROFILE="generic" PACKAGES="${PKGS} luci-app-dockerman" FILES="files" DISABLED_SERVICES="dockerd apcupsd nut-server" || exit 1
 
 #==============================================================================================
 # Move built OpenWrt images to "/image":
