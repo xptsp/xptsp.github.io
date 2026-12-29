@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Make sure dropbear directories permissions are correct:
+chmod -R u=rwX,go= /etc/dropbear
+
+# Fix user "root" directory permissions:
+chmod 0600 /root
+chmod 0600 /root/.ssh
+chmod 0600 /root/.ssh/*
+
+# Patch DockermanJS menu so that it is in the main menu instead of under "Services":
+FILE=/usr/share/luci/menu.d/luci-app-dockerman.json
+sed -i "s|Dockerman JS|Docker|g" ${FILE}
+sed -i "s|/services/|/|g" ${FILE}
+sed -i "s|/services/|/|g" /www/luci-static/resources/dockerman/common.js
+
+# Customize the LuCI authorization page by adding the logo SVG to it:
+sed -i "s|<form method=\"post\" class=\"fs-login\">|<form method=\"post\" class=\"fs-login\">\n\t\<div style=\"text-align: center\"\>\<img src=\"/luci-static/footstrap/logo.svg\" width=\"100\" height=\"100\" /></div>|1" \
+	/usr/share/ucode/luci/template/themes/footstrap/sysauth.ut
+
+# Let's also replace the OpenWRT with our custom icon:
+SVG="$(cat /www/luci-static/footstrap/logo.svg)"
+sed -i "s|<svg aria-hidden=\"true\".*</svg>|${SVG}|1" /usr/share/ucode/luci/template/themes/footstrap/header.ut
+
+# We need to change footstrap's manifest.json to match the hostname:
+sed "s|LuCI|$(uci get system.@system[0].hostname)|1" /www/luci-static/footstrap/manifest.json
+
+exit 0

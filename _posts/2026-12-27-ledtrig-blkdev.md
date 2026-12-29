@@ -88,6 +88,10 @@ To regenerate the LuCI definitions and reapply configured colors manually, run:
 /etc/init.d/ledtrig-blkdev-color restart
 ```
 
+## Screenshot
+
+![front-led-screenshot.webp](/assets/img/projects/front-led-screenshot.webp){:% lqip="data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUAA0APzmIulOvKSWisAgB4CcJYgDG9CHf27cnf4ilZCAA/uK2waj2risaLq7SdmH8lApTr7or5SZxhcaIBFCVY7z5/p4AB+I9D0ZclhRqAAAA" }
+
 ## Building for OpenWrt
 
 The repository can be added to an OpenWrt build tree as a local feed. Add the following line 

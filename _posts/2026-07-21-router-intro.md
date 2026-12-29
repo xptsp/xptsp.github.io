@@ -76,36 +76,9 @@ apt install -y git
 ### Additional Scripts
 
 We need to create a file called ```files_overwrite/etc/uci-defaults/99-custom```:
-We need to create a file called ```files_overwrite/etc/uci-defaults/99-custom```:
 ```shell
 mkdir -p files_overwrite/etc/uci-defaults
-cat << 'EOF' > files_overwrite/etc/uci-defaults/99-custom
-#!/bin/bash
-
-# Make sure dropbear directories permissions are correct:
-chmod -R u=rwX,go= /etc/dropbear
-
-# Fix user "root" directory permissions:
-chmod 0600 /root
-chmod 0600 /root/.ssh
-chmod 0600 /root/.ssh/*
-
-# Patch DockermanJS menu so that it is in the main menu instead of under "Services":
-FILE=/usr/share/luci/menu.d/luci-app-dockerman.json
-sed -i "s|Dockerman JS|Docker|g" ${FILE}
-sed -i "s|/services/|/|g" ${FILE}
-sed -i "s|/services/|/|g" /www/luci-static/resources/dockerman/common.js
-
-# Customize the LuCI authorization page by adding the logo SVG to it:
-sed -i "s|<form method=\"post\" class=\"fs-login\">|<form method=\"post\" class=\"fs-login\">\n\t\<div style=\"text-align: center\"\>\<img src=\"/luci-static/footstrap/logo.svg\" width=\"100\" height=\"100\" /></div>|1" \
-	/usr/share/ucode/luci/template/themes/footstrap/sysauth.ut
-
-# Let's also replace the OpenWRT with our custom icon:
-SVG="$(cat /www/luci-static/footstrap/logo.svg)"
-sed -i "s|<svg aria-hidden=\"true\".*</svg>|${SVG}|1" /usr/share/ucode/luci/template/themes/footstrap/header.ut
-
-exit 0
-EOF
+wget https://xptsp.github.io/assets/files/99-custom -O files_overwrite/etc/uci-defaults/99-custom 
 chmod +x files_overwrite/etc/uci-defaults/99-custom
 ```
 ```
