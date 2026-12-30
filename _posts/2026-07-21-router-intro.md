@@ -50,7 +50,7 @@ cd Builder
 Now that we are inside the image builder directory, we need to download the build script and
 make it executable:
 ```shell
-wget https://xptsp.github.io/assets/files/build.script_x86 -O build
+wget https://xptsp.github.io/assets/files/build.script_router -O build
 chmod +x build
 ```
 

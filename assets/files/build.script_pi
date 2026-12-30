@@ -13,11 +13,21 @@ fi
 test -f keys/xptsp.pem || wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem
 
 #==============================================================================================
-# Update configuration if needed:
+# We don't need a EXT4 image:
 grep -q CONFIG_TARGET_ROOTFS_EXT4FS=y .config && sed -i "s|CONFIG_TARGET_ROOTFS_EXT4FS=y|CONFIG_TARGET_ROOTFS_EXT4FS=n|g" .config
-grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=104 .config && sed -i "CONFIG_TARGET_ROOTFS_PARTSIZE=104|CONFIG_TARGET_ROOTFS_PARTSIZE=512|g" .config
-grep -q enable_uart target/linux/bcm27xx/image/config.txt || echo "enable_uart=1" >> target/linux/bcm27xx/image/config.txt
+
+# Root partition should be 512mb:
+grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=512 .config || sed -i "CONFIG_TARGET_ROOTFS_PARTSIZE=.*|CONFIG_TARGET_ROOTFS_PARTSIZE=512|g" .config
+
+# Keep Raspberry Pi from switching HDMI sources automatically:
 grep -q hdmi_ignore_cec_init target/linux/bcm27xx/image/config.txt || echo "hdmi_ignore_cec_init=1" >> target/linux/bcm27xx/image/config.txt
+
+# Enable Bluetooth:
+grep -q enable_uart target/linux/bcm27xx/image/config.txt || echo "enable_uart=1" >> target/linux/bcm27xx/image/config.txt
+grep -qe "^dtoverlay=disable-bt" target/linux/bcm27xx/image/distroconfig.txt && sed -i "s|^dtoverlay=disable-bt|#dtoverlay=disable-bt|g" target/linux/bcm27xx/image/distroconfig.txt
+
+# Enable USB Storage Quirks for my SSD:
+grep -q usb-storage.quirks target/linux/bcm27xx/image/cmdline.txt || sed -i "s|rootwait|rootwait usb-storage.quirks=0bda:9201|g" ./target/linux/bcm27xx/image/cmdline.txt
 
 #==============================================================================================
 # Get current configuration from router:
@@ -28,6 +38,7 @@ rm -rf files
 mkdir files
 cd files
 tar xf /tmp/backup.tgz
+find -name *.apk-new -exec rm {} \;
 chmod 0700 etc/dropbear
 cd ..
 cp -aR files_overwrite/* files/
@@ -51,7 +62,7 @@ done
 #==============================================================================================
 # Build the OpenWrt Image:
 mkdir -p build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp
-touch build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp/tmp/.hidden
+touch build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp/.hidden
 make -B image PROFILE="rpi-4" PACKAGES="${PKGS} luci-app-dockerman" FILES="files" || exit 1
 
 #==============================================================================================
@@ -62,5 +73,5 @@ mv build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp image
 #==============================================================================================
 # Commit built OpenWrt image:
 git add .
-git commit -m "Image Build: $(date +"%Y-%m-%d %H:%M")"
+git commi"t -m "Image Build: $(date +"%Y-%m-%d %H:%M")"
 git push -u origin master

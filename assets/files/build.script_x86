@@ -13,12 +13,20 @@ fi
 test -f keys/xptsp.pem || wget http://xptsp.github.io/openwrt-repo/apk/xptsp.pem -O keys/xptsp.pem
 
 #==============================================================================================
-# Update configuration if needed:
+# We don't need a EXT4 image:
 grep -q CONFIG_TARGET_ROOTFS_EXT4FS=y .config && sed -i "s|CONFIG_TARGET_ROOTFS_EXT4FS=y|CONFIG_TARGET_ROOTFS_EXT4FS=n|g" .config
-grep -q CONFIG_GRUB_TITLE=\"OpenWrt\" .config && sed -i "s|CONFIG_GRUB_TITLE=\"OpenWrt\"|CONFIG_GRUB_TITLE=\"HomeLab\"|g" .config
+
+# Root partition should be 512mb:
+grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=512 .config || sed -i "CONFIG_TARGET_ROOTFS_PARTSIZE=.*|CONFIG_TARGET_ROOTFS_PARTSIZE=512|g" .config
+
+# Set Host Name to "HomeLab"
+grep -q CONFIG_GRUB_TITLE=\"HomeLab\" .config || sed -i "s|CONFIG_GRUB_TITLE=.*|CONFIG_GRUB_TITLE=\"HomeLab\"|g" .config
+
+# Set grub timeout to 5 seconds:
 grep -q CONFIG_GRUB_TIMEOUT=\"5\" .config && sed -i "s|CONFIG_GRUB_TIMEOUT=\"5\"|CONFIG_GRUB_TIMEOUT=\"1\"|g" .config
+
+# Set grub boot options to "quiet":
 grep -q CONFIG_GRUB_BOOTOPTS=\"\" .config && sed -i "s|CONFIG_GRUB_BOOTOPTS=\"\"|CONFIG_GRUB_BOOTOPTS=\"quiet\"|g" .config
-grep -q CONFIG_TARGET_ROOTFS_PARTSIZE=104 .config && sed -i "CONFIG_TARGET_ROOTFS_PARTSIZE=104|CONFIG_TARGET_ROOTFS_PARTSIZE=512|g" .config
 
 #==============================================================================================
 # Get current configuration from router:
@@ -29,6 +37,7 @@ rm -rf files
 mkdir files
 cd files
 tar xf /tmp/backup.tgz
+find -name *.apk-new -exec rm {} \;
 chmod 0700 etc/dropbear
 cd ..
 cp -aR files_overwrite/* files/

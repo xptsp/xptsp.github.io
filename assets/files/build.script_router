@@ -21,6 +21,7 @@ rm -rf files
 mkdir files
 cd files
 tar xf /tmp/backup.tgz
+find -name *.apk-new -exec rm {} \;
 chmod 0700 etc/dropbear
 cd ..
 cp -aR files_overwrite/* files/
