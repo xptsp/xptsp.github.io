@@ -73,5 +73,5 @@ mv build_dir/target-aarch64_cortex-a72_musl/linux-bcm27xx_bcm2711/tmp image
 #==============================================================================================
 # Commit built OpenWrt image:
 git add .
-git commi"t -m "Image Build: $(date +"%Y-%m-%d %H:%M")"
+git commit -m "Image Build: $(date +"%Y-%m-%d %H:%M")"
 git push -u origin master
