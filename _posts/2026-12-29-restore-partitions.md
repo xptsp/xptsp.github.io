@@ -5,8 +5,8 @@ date: 2026-12-29 0:00:00 -0600
 categories: [Projects]
 tags: [Projects]
 image:
-  path: /assets/img/projects/hdd.webp
-  lqip: data:image/webp;base64,UklGRvYAAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSE4AAAABcFvbthJd3DJvhoh2iB0iiwhpgcjGC5GGfG46aURMAABBpQV8DQ8X8hR9yx90863m+j9IHrhR/rBnbm9/GBO3WB+Ib1fynuCr5gesAQBWUDggggAAABAEAJ0BKhQAFAA/OZTAWa8qJqOoCAHgJwlAGUAA3f6HBAvuFJeym4XwAPc55OXmfjHmNJaswOTBRs1LhLTyGWuIvggSNACEdwCNqIVb8JuxnK9t2cPiPstNuYOrBhK5xm2KVFeOUesMXrMLcVObooWf68Hatbl2jUmPMZQl4EAAAAA=
+  path: /assets/img/projects/disk-partitions.webp
+  lqip: data:image/webp;base64,UklGRuQAAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSHYAAAABcFTbtpukhzL/KAALoKEXETD6ClJFgAswARrAAcz5Q1rKfetmrSiIiAmw2hxsMnIbSFNTkGYqRQUdSQfuKLgn7uxB/8Jd+6Bu3H0Awwf3HMH4xZkJLN7cewm7ouEeEu5fJJBxvyJr9i8kTRVFoUHpPCNzraCtVlA4IEgAAACQAwCdASoUABQAPzmCu1avJ6WjsBgIAeAnCWUAACWFiiOtWIIAAO1btT2BR2aWxbJyqA6cuPC0wqAn9Ue+y+jy6fWVqcwAAAA=
   width: 190
   height: 190
 ---
